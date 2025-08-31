@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #4b0082;
+            color: #fff;
+            padding: 10px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .menu {
+            list-style: none;
+            display: flex;
+        }
+
+        nav .menu li {
+            margin-left: 20px;
+        }
+
+        nav .menu li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav .menu li a:hover {
+            color: #ffcc00;
+        }
+
+        /* Seções */
+        section {
+            padding: 100px 20px 40px;
+            min-height: 100vh;
+        }
+
+        section h1, section h2 {
+            margin-bottom: 20px;
+        }
+
+        /* Projetos */
+        .projetos-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .projeto {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            width: 250px;
+            transition: transform 0.3s;
+        }
+
+        .projeto:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Botão */
+        .botao {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #4b0082;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .botao:hover {
+            background: #ffcc00;
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsividade */
+        @media(max-width: 768px){
+            nav .menu {
+                flex-direction: column;
+                background: #4b0082;
+                position: absolute;
+                top: 50px;
+                right: 0;
+                display: none;
+            }
+
+            nav .menu.show {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header / Menu -->
+    <header>
+        <nav>
+            <div class="logo" style="cursor:pointer;">MeuPortfólio</div>
+            <ul class="menu">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção Sobre -->
+    <section id="sobre">
+        <h1>Olá, eu sou [Seu Nome]</h1>
+        <p>Sou desenvolvedor front-end apaixonado por criar experiências incríveis na web.</p>
+    </section>
+
+    <!-- Seção Projetos -->
+    <section id="projetos">
+        <h2>Projetos</h2>
+        <div class="projetos-container">
+            <div class="projeto">
+                <h3>Projeto 1</h3>
+                <p>Descrição do projeto 1</p>
+                <a href="#" target="_blank">Ver Projeto</a>
+            </div>
+            <div class="projeto">
+                <h3>Projeto 2</h3>
+                <p>Descrição do projeto 2</p>
+                <a href="#" target="_blank">Ver Projeto</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Habilidades -->
+    <section id="habilidades">
+        <h2>Habilidades</h2>
+        <ul>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>React (opcional)</li>
+        </ul>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contato">
+        <h2>Contato</h2>
+        <p>Email: seuemail@exemplo.com</p>
+        <p>Telefone: (00) 00000-0000</p>
+        <a href="curriculo.pdf" download class="botao">Baixar Currículo</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Meu Nome. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Menu responsivo simples
+        const menu = document.querySelector('nav .menu');
+        const logo = document.querySelector('nav .logo');
+
+        logo.addEventListener('click', () => {
+            menu.classList.toggle('show');
+        });
+
+        // Scroll suave
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
